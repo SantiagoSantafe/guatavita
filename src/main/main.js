@@ -62,7 +62,7 @@ ipcMain.handle('accion', async (evento, nombre, ...args) => {
 
 function abrirVentana() {
   ventana = new BrowserWindow({
-    width: 1120, height: 760, minWidth: 760, minHeight: 520, title: 'Master Inversiones',
+    width: 1120, height: 760, minWidth: 760, minHeight: 520, title: 'Guatavita',
     webPreferences: { preload: join(AQUI, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   ventana.setMenuBarVisibility(false);

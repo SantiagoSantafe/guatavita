@@ -1,5 +1,5 @@
 {
-  "name": "master-inversiones",
+  "name": "guatavita",
   "version": "0.1.0",
   "description": "App de escritorio para seguir inversiones en vivo y programar bots. Las claves nunca salen de tu equipo.",
   "license": "MIT",
@@ -17,8 +17,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "io.github.santiagosantafe.masterinversiones",
-    "productName": "Master Inversiones",
+    "appId": "io.github.santiagosantafe.guatavita",
+    "productName": "Guatavita",
     "files": ["src/**/*", "package.json"],
     "mac": { "target": "dmg", "category": "public.app-category.finance" },
     "win": { "target": "nsis" },

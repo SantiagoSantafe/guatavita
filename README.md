@@ -1,4 +1,6 @@
-# Master Inversiones
+# Guatavita
+
+*La laguna donde nació la leyenda de El Dorado.*
 
 App de escritorio para seguir acciones y criptomonedas en vivo, operar desde un solo lugar y programar bots. Pensada para macOS, Windows y Linux; por ahora solo se ha probado en macOS.
 
@@ -16,8 +18,8 @@ App de escritorio para seguir acciones y criptomonedas en vivo, operar desde un 
 Necesitas [Node.js](https://nodejs.org/) 22 o superior.
 
 ```bash
-git clone https://github.com/SantiagoSantafe/master-inversiones.git
-cd master-inversiones
+git clone https://github.com/SantiagoSantafe/guatavita.git
+cd guatavita
 npm install
 npm start
 ```
