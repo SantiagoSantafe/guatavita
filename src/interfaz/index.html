@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Master Inversiones</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav>
+  <h1>Master Inversiones</h1>
+  <button data-ir="mercado" aria-current="page">Mercado</button>
+  <button data-ir="cartera">Cartera</button>
+  <button data-ir="bots">Bots</button>
+  <button data-ir="ajustes">Cuentas y límites</button>
+  <button data-ir="actividad">Actividad</button>
+  <button id="pausa" class="pausa"></button>
+</nav>
+
+<main>
+  <p id="aviso" role="alert" hidden></p>
+
+  <section id="mercado">
+    <header><h2>Mercado</h2><p id="conexion"></p></header>
+    <table>
+      <thead><tr><th>Símbolo</th><th class="n">Precio</th><th class="n">Cambio</th><th class="n">Actualizado</th><th></th></tr></thead>
+      <tbody id="precios"></tbody>
+    </table>
+    <form id="f-simbolo" class="linea">
+      <label>Añadir símbolo <input name="simbolo" placeholder="NVDA o SOLUSDT" required maxlength="15"></label>
+      <button>Añadir</button>
+    </form>
+  </section>
+
+  <section id="cartera" hidden>
+    <header><h2>Cartera</h2><label>Cuenta <select id="cuenta"></select></label></header>
+    <p id="total" class="total"></p>
+    <table>
+      <thead><tr><th>Símbolo</th><th class="n">Cantidad</th><th class="n">Precio</th><th class="n">Valor</th></tr></thead>
+      <tbody id="posiciones"></tbody>
+    </table>
+    <form id="f-orden" class="linea">
+      <label>Operación <select name="lado"><option value="compra">Comprar</option><option value="venta">Vender</option></select></label>
+      <label>Símbolo <input name="simbolo" required maxlength="15" list="lista-simbolos"></label>
+      <label>Monto en USD <input name="monto" type="number" min="1" step="0.01" required></label>
+      <button>Enviar orden</button>
+    </form>
+    <datalist id="lista-simbolos"></datalist>
+  </section>
+
+  <section id="bots" hidden>
+    <header><h2>Bots</h2><p>Solo funcionan mientras la app está abierta.</p></header>
+    <ul id="lista-bots"></ul>
+    <form id="f-bot" class="tarjeta">
+      <h3>Nuevo bot</h3>
+      <label>Estrategia <select name="estrategia"></select></label>
+      <p id="detalle"></p>
+      <div class="linea">
+        <label>Cuenta <select name="cuenta"></select></label>
+        <label>Símbolos, separados por comas <input name="simbolos" required placeholder="BTCUSDT, ETHUSDT"></label>
+        <label><span id="t-monto">Monto en USD</span> <input name="monto" type="number" min="1" step="0.01" value="100" required></label>
+        <label id="l-frecuencia">Frecuencia <select name="frecuencia"><option>diaria</option><option selected>semanal</option><option>mensual</option></select></label>
+        <label>Hora <input name="hora" type="time" value="10:00" required></label>
+      </div>
+      <button>Crear bot apagado</button>
+    </form>
+  </section>
+
+  <section id="ajustes" hidden>
+    <header><h2>Cuentas y límites</h2></header>
+    <p>Las claves se cifran con el llavero de tu sistema y no salen de este equipo, salvo para conectarse al bróker. Créalas <strong>sin permiso de retiro</strong>.</p>
+    <div id="cuentas"></div>
+    <form id="f-limites" class="tarjeta">
+      <h3>Límites de compra</h3>
+      <p>Se aplican a las órdenes manuales y a los bots de todas las cuentas. Vender siempre está permitido.</p>
+      <div class="linea">
+        <label>Máximo por orden (USD) <input name="porOrden" type="number" min="1" required></label>
+        <label>Máximo por día (USD) <input name="porDia" type="number" min="1" required></label>
+        <button>Guardar límites</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="actividad" hidden>
+    <header><h2>Actividad</h2></header>
+    <ol id="registro"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

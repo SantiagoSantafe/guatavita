@@ -1,0 +1,24 @@
+# Se lanza a mano desde la pestaña Actions. Deja los instaladores, sin firmar, como archivos adjuntos.
+name: Instaladores
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  construir:
+    strategy:
+      matrix: { os: [macos-latest, windows-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run instalador
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: instalador-${{ matrix.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+            dist/*.AppImage

@@ -1,0 +1,28 @@
+{
+  "name": "master-inversiones",
+  "version": "0.1.0",
+  "description": "App de escritorio para seguir inversiones en vivo y programar bots. Las claves nunca salen de tu equipo.",
+  "license": "MIT",
+  "author": "SantiagoSantafe",
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "instalador": "electron-builder"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.santiagosantafe.masterinversiones",
+    "productName": "Master Inversiones",
+    "files": ["src/**/*", "package.json"],
+    "mac": { "target": "dmg", "category": "public.app-category.finance" },
+    "win": { "target": "nsis" },
+    "linux": { "target": "AppImage", "category": "Finance" },
+    "publish": null
+  }
+}
